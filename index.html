@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modding PC — Naranja y Negro</title>
+    <meta name="description" content="Qué es el modding, material mínimo, posibilidades y diseños. Tema en naranja y negro.">
+    <style>
+         :root {
+            --bg: #00003f;
+            /* negro profundo */
+            --panel: #111216;
+            /* panel oscuro */
+            --text: #f3f5f7;
+            /* texto claro */
+            --muted: #c5c9d3;
+            /* texto secundario */
+            --brand: #014bbb;
+            /* naranja principal */
+            --brand-2: #00ffff;
+            /* naranja claro */
+            --line: #1e212b;
+            /* borde */
+            --chip: #171923;
+            /* chip */
+            --shadow: 0 100px 60px rgba(54, 155, 223, 0.219);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+        }
+        
+        a {
+            color: var(--brand);
+            text-decoration: none
+        }
+        
+        a:hover {
+            text-decoration: underline
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px
+        }
+        /* Header */
+        
+        header {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: radial-gradient(60% 60% at 50% -10%, rgba(255, 122, 24, .22) 0%, transparent 60%), linear-gradient(180deg, #0c0c10 0%, rgba(12, 12, 16, 0) 60%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            color: #111;
+            padding: .35rem .7rem;
+            border-radius: 999px;
+            font-weight: 600;
+            letter-spacing: .25px
+        }
+        
+        header h1 {
+            margin: .8rem 0 0;
+            font-size: 2.4rem;
+            letter-spacing: .2px
+        }
+        
+        header p {
+            margin: .6rem auto 0;
+            max-width: 780px;
+            color: var(--muted)
+        }
+        
+        .nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px
+        }
+        
+        .nav a {
+            padding: .55rem .85rem;
+            border: 1px solid var(--line);
+            background: var(--chip);
+            border-radius: 10px;
+            color: var(--text)
+        }
+        
+        .nav a:hover {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 2px rgba(255, 122, 24, .15) inset
+        }
+        /* Layout */
+        
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px 64px
+        }
+        
+        .section {
+            margin-top: 44px
+        }
+        
+        .section h2 {
+            font-size: 1.7rem;
+            margin: 0 0 .4rem
+        }
+        
+        .lead {
+            color: var(--muted);
+            margin-top: 0
+        }
+        /* Cards grid */
+        
+        .grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+        }
+        
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+        
+        .card h3 {
+            margin: .2rem 0 .35rem;
+            font-size: 1.08rem
+        }
+        
+        .card p,
+        .card li {
+            color: var(--muted)
+        }
+        /* Media blocks */
+        
+        .media {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            margin-top: 14px
+        }
+        
+        .media figure {
+            margin: 0;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px
+        }
+        
+        .media figcaption {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-top: .4rem
+        }
+        /* Accent title underline */
+        
+        .bar {
+            width: 64px;
+            height: 4px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            margin: .2rem 0 1rem;
+        }
+        /* Key/value and lists */
+        
+        .list {
+            margin: 0;
+            padding-left: 20px
+        }
+        
+        .kv {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            margin-top: 10px
+        }
+        
+        .k {
+            color: #e1e5ee
+        }
+        
+        .v {
+            color: var(--muted)
+        }
+        /* Footer */
+        
+        footer {
+            margin-top: 56px;
+            color: var(--muted);
+            text-align: center;
+            border-top: 1px solid var(--line);
+            padding: 18px 20px
+        }
+        /* Buttons */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: .6rem .9rem;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            color: #111;
+            font-weight: 700;
+            border: none;
+            cursor: pointer
+        }
+        
+        .btn:hover {
+            filter: brightness(1.08)
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <span class="badge">Modding 101</span>
+        <h1>¿Qué es el modding?</h1>
+        <p>El modding es personalizar un PC a nivel estético y funcional. En este sitio verás el material mínimo para empezar, las posibilidades según nivel y varios diseños para inspirarte.</p>
+        <nav class="nav" aria-label="Índice">
+            <a href="#material-minimo">Material mínimo</a>
+            <a href="#posibilidades">Posibilidades</a>
+            <a href="#disenos">Diseños</a>
+            <a href="#galeria">Galería</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section" id="material-minimo">
+            <h2>Material mínimo</h2>
+            <div class="bar"></div>
+            <p class="lead">Empieza con lo esencial. Naranja para destacar, negro para mantener elegancia y contraste.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Herramientas básicas</h3>
+                    <ul class="list">
+                        <li>Destornilladores PH1 y PH2 imantados</li>
+                        <li>Bridas, velcros y peines para cables</li>
+                        <li>Cúter, regla metálica y cinta de carrocero</li>
+                        <li>Lija fina y alcohol isopropílico</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Accesorios económicos</h3>
+                    <ul class="list">
+                        <li>Tiras LED ARGB con controlador</li>
+                        <li>Fundas o extensiones de cable negro</li>
+                        <li>Vinilo naranja para detalles</li>
+                        <li>Filtros de polvo magnéticos</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Seguridad básica</h3>
+                    <ul class="list">
+                        <li>Gafas y guantes de protección</li>
+                        <li>Descarga de estática antes de tocar componentes</li>
+                        <li>Ventilación si pintas o cortas material</li>
+                        <li>Apaga y desconecta siempre la fuente</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="kv">
+                <div class="k">Presupuesto inicial</div>
+                <div class="v">40–80 € para iluminación, vinilo y gestión de cables</div>
+                <div class="k">Tiempo estimado</div>
+                <div class="v">2–4 h para un primer cambio visible</div>
+            </div>
+        </section>
+
+        <section class="section" id="posibilidades">
+            <h2>Posibilidades</h2>
+            <div class="bar"></div>
+            <p class="lead">De mejoras simples a proyectos avanzados.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Estética</h3>
+                    <ul class="list">
+                        <li>Detalles en vinilo naranja sobre chasis negro</li>
+                        <li>Pintura de rejillas y embellecedores</li>
+                        <li>Panel lateral de metacrilato</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Iluminación</h3>
+                    <ul class="list">
+                        <li>Tiras y ventiladores ARGB sincronizados</li>
+                        <li>Difusores para luz uniforme sin hotspots</li>
+                        <li>Perfiles “respiración” naranja + blanco cálido</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Funcional</h3>
+                    <ul class="list">
+                        <li>Flujo de aire optimizado push/pull</li>
+                        <li>Curvas de ventilador para bajo ruido</li>
+                        <li>Guiado de cables 24‑pines y EPS</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Avanzado</h3>
+                    <ul class="list">
+                        <li>Refrigeración líquida custom loop</li>
+                        <li>Corte de paneles y pasamuros</li>
+                        <li>Backplate GPU con diseño temático</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="disenos">
+            <h2>Diseños</h2>
+            <div class="bar"></div>
+            <p class="lead">Estilos en clave naranja + negro.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Minimalista</h3>
+                    <p>Base negra mate, toques naranja muy sutiles, iluminación cálida al 10–20%.</p>
+                </article>
+                <article class="card">
+                    <h3>Neón</h3>
+                    <p>Naranja intenso con transiciones a ámbar, tiras ocultas y difusores opal.</p>
+                </article>
+                <article class="card">
+                    <h3>Industrial</h3>
+                    <p>Malla metálica, tornillería expuesta, acentos naranja en racores y peines.</p>
+                </article>
+                <article class="card">
+                    <h3>Temático</h3>
+                    <p>Vinilos con motivos geométricos o de juego, tipografías y símbolos consistentes.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="galeria">
+            <h2>Galería</h2>
+            <div class="bar"></div>
+            <p class="lead">Imágenes variadas para inspirarte. Puedes reemplazarlas por fotos propias.</p>
+
+            <div class="media" aria-label="Galería de imágenes de modding">
+                <figure>
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.Mlq16CDf1vgO4BQDPeJIWwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="PC con iluminación RGB en chasis negro">
+                    <figcaption>Iluminación azul con rgb</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://th.bing.com/th/id/R.13e179ebacb6c1fbd92303572e5e4fdf?rik=M6IEVv7r5OulSw&pid=ImgRaw&r=0" alt="Detalle de placa base con luces naranja">
+                    <figcaption>Detalles de la caja y estetica de la refrigeracion</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://i.pinimg.com/originals/60/77/c3/6077c329bb55700f73d4ff41fa754418.jpg" alt="Componentes y herramientas de modding">
+                    <figcaption>diseño oscuro y con brillo tenue.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://d2cdo4blch85n8.cloudfront.net/wp-content/uploads/2018/12/FUXK-Stunning-Custom-PC-Mods-image-10.jpg" alt="Cables ordenados con peines y fundas">
+                    <figcaption>estetica totalmente personalizada.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Checklist rápido</h2>
+            <div class="bar"></div>
+            <ul class="list">
+                <li>Define estilo y paleta naranja + negro.</li>
+                <li>Lista material mínimo y presupuesto por fases.</li>
+                <li>Traza flujo de aire y oculta fuentes de luz.</li>
+                <li>Prueba en seco y valida temperaturas.</li>
+            </ul>
+            <p style="margin-top:14px"><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver arriba ↑</button></p>
+        </section>
+    </main>
+
+    <footer>santiago lopera zapata</footer>
+</body>
+
+</html>
